@@ -1,13 +1,17 @@
+
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
 from app.database import engine, Base
 from app import models
-from app.router import rooms
-from app.router import players
-from app.router import game
-from app.router import questions
+from app.router import rooms, players, game, questions
+
 app = FastAPI(title="CODE QUIZ")
-# CORS — разрешаем frontend обращаться к backend
+
+# CORS — для локальной разработки
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -21,15 +25,22 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-# СОЗДАНИЕ ТАБЛИЦ БАЗЫ ДАННЫХ
+
+# Создание таблиц базы данных
 Base.metadata.create_all(bind=engine)
-# ПОДКЛЮЧЕНИЕ ROUTERS
+
+# Подключение API
 app.include_router(rooms.router)
 app.include_router(players.router)
 app.include_router(game.router)
 app.include_router(questions.router)
-@app.get("/")
-def home():
-    return {
-        "message": "CODE QUIZ is running!"
-    }
+
+# Подключение frontend
+FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
+
+app.mount(
+    "/",
+    StaticFiles(directory=FRONTEND_DIR, html=True),
+    name="frontend"
+)
+

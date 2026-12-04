@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101411">
+    <title>CODE QUIZ — Play Smart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            CODE<span>QUIZ</span>
+        </a>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            GAME PLATFORM
+        </div>
+    </header>
+    <main>
+    <section class="hero" id="homeScreen">
+        <div class="hero-content">
+            <div class="eyebrow">
+                <span>01</span>
+                MULTIPLAYER KNOWLEDGE ARENA
+            </div>
+
+            <h1>
+                THINK FAST.<br>
+                <span>CODE SMART.</span>
+            </h1>
+
+            <p class="hero-description">
+                Проверь свои знания, соревнуйся с друзьями
+                и докажи, кто здесь главный.
+            </p>
+
+            <div class="hero-actions">
+                <button type="button" class="primary-button" id="hostBtn">
+                    CREATE GAME <span>↗</span>
+                </button>
+
+                <button type="button" class="secondary-button" id="joinBtn">
+                    JOIN GAME <span>→</span>
+                </button>
+            </div>
+
+            <div class="hero-footer">
+                <div><span class="footer-number">01</span><span>CREATE A ROOM</span></div>
+                <div><span class="footer-number">02</span><span>INVITE PLAYERS</span></div>
+                <div><span class="footer-number">03</span><span>WIN THE GAME</span></div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <div class="card-top">
+                    <span>LIVE SESSION</span>
+                    <span class="live-indicator">● LIVE</span>
+                </div>
+                <div class="code-symbol">{ }</div>
+                <div class="visual-title">
+                    <span>YOUR NEXT</span>
+                    <strong>CHALLENGE</strong>
+                </div>
+                <div class="visual-bottom">
+                    <span>KNOWLEDGE IS POWER</span>
+                    <span>2026 / CQ</span>
+                </div>
+            </div>
+            <div class="floating-tag tag-one">⚡ SPEED</div>
+            <div class="floating-tag tag-two">⌘ LOGIC</div>
+        </div>
+    </section>
+
+    <section id="lobbyScreen" class="game-screen" hidden>
+        <div id="lobbyContent"></div>
+    </section>
+
+    <section id="quizScreen" class="game-screen" hidden>
+        <div id="quizContent"></div>
+    </section>
+
+    <section id="resultsScreen" class="game-screen" hidden>
+        <div id="resultsContent"></div>
+    </section>
+    </main>
+    <footer class="page-footer">
+        <span>CODE QUIZ © 2026</span>
+        <span>BUILT FOR THINKERS.</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

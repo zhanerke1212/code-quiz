@@ -1,4 +1,4 @@
-const API_URL = "http://192.168.0.213:8000";
+const API_URL = window.location.origin;
 
 const hostBtn = document.getElementById("hostBtn");
 const joinBtn = document.getElementById("joinBtn");
